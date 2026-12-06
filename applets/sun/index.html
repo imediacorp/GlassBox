@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sun &amp; Shadow · GlassBox</title>
+    <meta
+      name="description"
+      content="Find true north with a stake, a piece of string and two shadow marks, then turn the court so nobody shoots into the sun."
+    />
+    <link rel="stylesheet" href="../../src/styles/base.css" />
+    <script type="module" src="../../src/applets/sun/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="../../"><b>Glass</b>Box</a>
+      <span>The sky as a protractor</span>
+    </header>
+
+    <main class="sun">
+      <section class="intro">
+        <h1>Sun &amp; Shadow</h1>
+        <p class="lede">
+          Streets, fences and phone compasses all disagree about which way is north. The sun doesn't. A stake, a piece of
+          string and two marks on the ground, one in the morning and one in the afternoon, find true north to a fraction
+          of a degree. Then you can turn the court so the low sun is never at the end of anyone's shot.
+        </p>
+      </section>
+
+      <section class="night controls" aria-label="Where and when">
+        <label class="field"
+          ><span>Latitude <output id="lat-out"></output></span><input id="lat" type="range" min="-60" max="60" step="1"
+        /></label>
+        <label class="field"
+          ><span>Date <output id="day-out"></output></span><input id="day" type="range" min="1" max="365" step="1"
+        /></label>
+        <div class="presets" id="presets" aria-label="Turning points of the year"></div>
+        <p class="controls-note">Times here are <em>sun time</em>: noon is when the sun is highest. Your clock can be an hour or more off it.</p>
+      </section>
+
+      <section class="paper workbook" aria-live="polite">
+        <div
+          id="table-host"
+          class="table-host"
+          data-closed-msg="Estimate first. The book stays shut until you know roughly what to expect."
+        ></div>
+        <h2 class="working-title">Working</h2>
+        <ol id="working" class="working"></ol>
+        <div id="action" class="action"></div>
+      </section>
+
+      <section class="night yard" aria-labelledby="yard-title">
+        <h2 id="yard-title">The yard</h2>
+        <p class="panel-lede" id="yard-lede"></p>
+        <ul class="legend">
+          <li><span class="key thick" style="--c: #050607"></span>shadow</li>
+          <li><span class="key dot" style="--c: var(--sun)"></span>sun's direction</li>
+          <li><span class="key dash" style="--c: var(--chalk)"></span>string circle</li>
+          <li><span class="key cross" style="--c: var(--chalk)"></span>your marks</li>
+          <li class="found-key" hidden><span class="key" style="--c: var(--lens)"></span>your north line</li>
+          <li class="found-key" hidden><span class="key dash" style="--c: var(--rim)"></span>true north</li>
+        </ul>
+        <div class="yard-view">
+          <div id="yard" class="yard-svg"></div>
+          <div class="closeup" id="closeup" hidden></div>
+        </div>
+        <div class="time-row">
+          <label class="field time-field"
+            ><span>Sun time <output id="time-out"></output></span
+            ><input id="time" type="range" step="0.0041666667" aria-describedby="readouts"
+          /></label>
+          <div class="time-nudge" role="group" aria-label="Step the time">
+            <button class="nudge-btn" data-dt="-1">−1 min</button>
+            <button class="nudge-btn" data-dt="-0.25">−15 s</button>
+            <button class="nudge-btn" data-dt="0.25">+15 s</button>
+            <button class="nudge-btn" data-dt="1">+1 min</button>
+          </div>
+        </div>
+        <ul class="readouts" id="readouts"></ul>
+        <div class="yard-actions" id="yard-actions"></div>
+      </section>
+
+      <section class="night court" id="court" aria-labelledby="court-title" hidden>
+        <h2 id="court-title">Turn the court</h2>
+        <p class="panel-lede">
+          A shooter looks up at the rim about <span id="sight-el"></span>° above level. When the sun is within <span id="cone"></span>° of that line, it's in
+          their eyes. Turn the court and see how many minutes a day that happens.
+        </p>
+        <div class="court-grid">
+          <div id="map" class="map"></div>
+          <div class="court-side">
+            <label class="field"
+              ><span>Court's long axis <output id="bearing-out"></output></span
+              ><input id="bearing" type="range" min="0" max="179" step="1"
+            /></label>
+            <div class="court-buttons" id="court-buttons"></div>
+            <ul class="readouts" id="court-readouts"></ul>
+          </div>
+        </div>
+        <h3 class="sub">Glare against the way the court points</h3>
+        <ul class="legend">
+          <li><span class="key" style="--c: var(--lens)"></span>this date</li>
+          <li><span class="key dash" style="--c: var(--year)"></span>average over the year</li>
+        </ul>
+        <div id="glare-chart"></div>
+        <details class="chart-table" id="glare-table"></details>
+      </section>
+    </main>
+  </body>
+</html>

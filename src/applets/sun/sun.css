@@ -1,0 +1,540 @@
+:root {
+  --sun: #f2b53a;
+  --year: #d28e05; /* the year-average series */
+  --lawn: #17201a;
+}
+
+.sun {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'controls work'
+    'yard work'
+    'court work';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sun > * {
+  min-width: 0;
+}
+
+.intro {
+  grid-area: intro;
+}
+.controls {
+  grid-area: controls;
+}
+.workbook {
+  grid-area: work;
+}
+.yard {
+  grid-area: yard;
+}
+.court {
+  grid-area: court;
+}
+
+@media (max-width: 1180px) {
+  .sun {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'controls' 'work' 'yard' 'court';
+  }
+}
+
+@media (min-width: 1181px) {
+  .workbook {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ controls */
+
+.controls {
+  padding: 0.9rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.8rem 1.25rem;
+}
+
+.controls .presets,
+.controls-note {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.presets button {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--night-rule);
+  background: transparent;
+  color: var(--chalk-soft);
+  cursor: pointer;
+}
+
+.presets button:hover {
+  color: var(--chalk);
+  border-color: var(--chalk-soft);
+}
+
+.controls-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ workbook */
+
+/* Equations here run long; let them wrap between terms (angles carry no-break spaces). */
+.sun .working .eq {
+  white-space: normal;
+}
+
+.action .hint {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.action .budget {
+  font-size: 0.92rem;
+}
+
+/* ------------------------------------------------------------ night panels */
+
+.yard,
+.court {
+  padding: 1rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.yard h2,
+.court h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.court h3.sub {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.1rem;
+  margin: 0.6rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--night-rule);
+}
+
+.panel-lede {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chalk-soft);
+}
+
+.key.thick {
+  height: 5px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--night-rule);
+}
+
+.key.cross {
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(45deg, transparent 43%, var(--c) 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, var(--c) 43% 57%, transparent 57%);
+}
+
+/* ------------------------------------------------------------ the yard */
+
+.yard-view {
+  position: relative;
+}
+
+.yard-svg {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--lawn);
+}
+
+.yard-svg svg {
+  display: block;
+}
+
+.yard-svg .fence-rail {
+  stroke: #6a707a;
+  stroke-width: 2;
+}
+
+.yard-svg .yard-note,
+.yard-svg .mark text,
+.yard-svg .found-n-label,
+.yard-svg .true-n-label {
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--lawn);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.yard-svg .yard-note {
+  fill: var(--chalk-soft);
+}
+
+.yard-svg .scale-bar {
+  stroke: var(--chalk-soft);
+  stroke-width: 2;
+}
+
+.yard-svg .trail {
+  fill: var(--chalk-soft);
+  opacity: 0.55;
+}
+
+.yard-svg .string {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.85;
+}
+
+.yard-svg .shadow {
+  stroke: #050607;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.yard-svg .stake {
+  fill: #8a6a45;
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+}
+
+.yard-svg .mark path,
+.closeup .mark path {
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.yard-svg .mark text {
+  fill: var(--chalk);
+}
+
+.yard-svg .ew,
+.yard-svg .found-n {
+  stroke: var(--lens);
+  stroke-width: 2;
+}
+
+.yard-svg .mid {
+  fill: var(--lawn);
+  stroke: var(--lens);
+  stroke-width: 2;
+}
+
+.yard-svg .found-n-label {
+  fill: var(--lens);
+  font-weight: 700;
+}
+
+.yard-svg .true-n {
+  stroke: var(--rim);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.yard-svg .true-n-label {
+  fill: var(--rim);
+  font-weight: 700;
+}
+
+.yard-svg .sun circle {
+  fill: var(--sun);
+}
+
+.yard-svg .sun path {
+  stroke: var(--sun);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.closeup {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #2b3a2e;
+  box-shadow:
+    0 0 0 3px var(--night-rule),
+    0 0 0 4px var(--chalk-soft),
+    0 10px 24px -10px #000;
+}
+
+.closeup svg {
+  display: block;
+}
+
+/* On a phone the close-up would cover the marks, so it sits under the yard instead. */
+@media (max-width: 560px) {
+  .closeup {
+    position: static;
+    margin: 0.75rem auto 0;
+  }
+}
+
+.closeup .close-string {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.closeup .close-tip {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 1.5;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  align-items: end;
+}
+
+@media (max-width: 560px) {
+  .time-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.time-field output {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.time-nudge {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.nudge-btn {
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--night-rule);
+  background: var(--night-raised);
+  cursor: pointer;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.nudge-btn:hover {
+  border-color: var(--chalk-soft);
+}
+
+.readouts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+}
+
+.readouts li {
+  display: grid;
+  gap: 0;
+}
+
+.readouts .from {
+  font-size: 0.75rem;
+  color: var(--chalk-soft);
+  white-space: pre;
+}
+
+.readouts .read {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.readouts li.ok .read {
+  color: var(--good);
+}
+
+.readouts li.ok .read::before {
+  content: '✓ ';
+}
+
+.yard-actions,
+.court-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ------------------------------------------------------------ the court */
+
+.court-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .court-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .court-side {
+    width: 100%;
+  }
+}
+
+.court-side {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.court-side .readouts {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.court-side .readouts li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  border-bottom: 1px solid var(--night-rule);
+  padding-bottom: 0.2rem;
+}
+
+.court-side .readouts .from {
+  font-size: 0.88rem;
+}
+
+.map {
+  width: 300px;
+  max-width: 100%;
+}
+
+.map svg {
+  display: block;
+}
+
+.map .ring {
+  fill: var(--night-raised);
+  stroke: var(--night-rule);
+  stroke-width: 1.5;
+}
+
+.map .compass {
+  fill: var(--chalk);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map .map-fence {
+  stroke: #6a707a;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.map .map-found {
+  stroke: var(--lens);
+  stroke-width: 1.5;
+}
+
+.map .map-court {
+  fill: rgb(236 235 230 / 0.06);
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.map .map-mid {
+  stroke: var(--chalk);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.map .map-hoop {
+  fill: var(--night);
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.map .map-hoop.glare {
+  stroke: var(--rim);
+  stroke-width: 3;
+}
+
+.map .map-glare {
+  fill: var(--chalk);
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--night-raised);
+  stroke-width: 3px;
+}
+
+.map .map-sun {
+  fill: var(--night-raised);
+  stroke: var(--sun);
+  stroke-width: 1.5;
+}
+
+.map .map-sun.low {
+  fill: var(--sun);
+}
+
+.map .map-hour {
+  fill: var(--chalk-soft);
+  font-size: 10px;
+}
+
+.chart .your-court {
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 3;
+}
+
+.chart .your-court-label {
+  fill: var(--chalk);
+  font-size: 11px;
+}

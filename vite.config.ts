@@ -12,6 +12,7 @@ export default defineConfig({
         clinometer: resolve(import.meta.dirname, 'applets/clinometer/index.html'),
         microscope: resolve(import.meta.dirname, 'applets/microscope/index.html'),
         chalk: resolve(import.meta.dirname, 'applets/chalk/index.html'),
+        sun: resolve(import.meta.dirname, 'applets/sun/index.html'),
       },
     },
   },
