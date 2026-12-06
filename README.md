@@ -28,3 +28,7 @@ npm run build    # static site in dist/, ready for GitHub Pages
 - Tangents use proportional parts of the actual step to the next entry. A row
   average is off by 5 units at 45° and 18 at 60°. Past the high seventies even
   that fails, and the table view omits the differences, as printed tables do.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 INTERMEDIA COMMUNICATIONS CORP.
