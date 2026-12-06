@@ -3,3 +3,6 @@ dist/
 .DS_Store
 *.log
 .idea/
+
+# Private design notes, kept out of the public repo
+*.docx

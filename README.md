@@ -1,8 +1,7 @@
 # GlassBox
 
 Companion applets for a video series on the habits of mind behind Frank Castle's
-*Five-Figure Logarithmic and Other Tables*: old tools, modern lenses. The design
-conversation behind the project is in the `.docx` at the root.
+*Five-Figure Logarithmic and Other Tables*: old tools, modern lenses.
 
 ```bash
 npm install
