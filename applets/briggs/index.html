@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build Your Own Castle Table · GlassBox</title>
+    <meta
+      name="description"
+      content="Compute five-figure logarithms the way Henry Briggs did, by taking square root after square root, and watch the digits settle, then rot."
+    />
+    <link rel="stylesheet" href="../../src/styles/base.css" />
+    <script type="module" src="../../src/applets/briggs/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="../../"><b>Glass</b>Box</a>
+      <span>Where the numbers in the book came from</span>
+    </header>
+
+    <main class="briggs">
+      <section class="intro">
+        <h1>Build Your Own Castle Table</h1>
+        <p class="lede">
+          Somebody had to work out every number in the book. In the 1610s Henry Briggs did it with square roots: take the
+          root of a number again and again until it is barely more than 1, do the same to 10, and compare the two tiny
+          leftovers. Their ratio is the logarithm. He kept about thirty figures in every root. Find out why.
+        </p>
+      </section>
+
+      <section class="night machine" aria-labelledby="machine-title">
+        <h2 id="machine-title">The root machine</h2>
+        <div class="machine-controls">
+          <label class="field x-field"
+            ><span>Number <output id="x-note"></output></span
+            ><input id="x" type="text" inputmode="decimal" value="2" autocomplete="off" aria-describedby="x-note"
+          /></label>
+          <label class="field digits-field"
+            ><span>Figures kept in every root <output id="digits-out"></output></span
+            ><input id="digits" type="range" min="6" max="30" step="1"
+          /></label>
+        </div>
+        <div class="machine-buttons">
+          <button class="btn" id="root1">Take a square root</button>
+          <button class="btn quiet" id="root5">Take five</button>
+          <button class="btn quiet" id="unroot">Undo one</button>
+        </div>
+        <p class="panel-lede" id="machine-lede"></p>
+        <div class="roots-scroll" id="roots-scroll">
+          <table class="roots" id="roots"></table>
+        </div>
+      </section>
+
+      <section class="paper workbook" aria-live="polite">
+        <div
+          id="table-host"
+          class="table-host"
+          data-closed-msg="Make your own first. The book opens when you've written your five figures."
+        ></div>
+        <div id="my-row" class="my-row" hidden></div>
+        <h2 class="working-title">Working</h2>
+        <ol id="working" class="working"></ol>
+        <div id="action" class="action"></div>
+      </section>
+
+      <section class="night errors" aria-labelledby="errors-title">
+        <h2 id="errors-title">How far off, after each root</h2>
+        <p class="panel-lede" id="errors-lede"></p>
+        <div id="error-chart"></div>
+        <details class="chart-table" id="error-table"></details>
+      </section>
+    </main>
+  </body>
+</html>

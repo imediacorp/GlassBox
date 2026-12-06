@@ -14,6 +14,7 @@ export default defineConfig({
         chalk: resolve(import.meta.dirname, 'applets/chalk/index.html'),
         sun: resolve(import.meta.dirname, 'applets/sun/index.html'),
         characteristic: resolve(import.meta.dirname, 'applets/characteristic/index.html'),
+        briggs: resolve(import.meta.dirname, 'applets/briggs/index.html'),
       },
     },
   },

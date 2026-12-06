@@ -1,0 +1,284 @@
+.briggs {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'machine work'
+    'errors work';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.briggs > * {
+  min-width: 0;
+}
+
+.intro {
+  grid-area: intro;
+}
+.machine {
+  grid-area: machine;
+}
+.workbook {
+  grid-area: work;
+}
+.errors {
+  grid-area: errors;
+}
+
+@media (max-width: 1180px) {
+  .briggs {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'work' 'machine' 'errors';
+  }
+}
+
+@media (min-width: 1181px) {
+  .workbook {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--chalk-soft);
+}
+
+.machine,
+.errors {
+  padding: 1rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.machine h2,
+.errors h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.panel-lede {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ the machine */
+
+.machine-controls {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.8rem 1.25rem;
+  align-items: end;
+}
+
+@media (max-width: 480px) {
+  .machine-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.x-field input {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.x-field input[aria-invalid='true'] {
+  border-color: var(--rim);
+}
+
+.x-field output {
+  color: var(--rim);
+}
+
+.digits-field output {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.machine-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.roots-scroll {
+  max-height: 22rem;
+  overflow: auto;
+  border: 1px solid var(--night-rule);
+  border-radius: 8px;
+}
+
+.roots {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.roots th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 0 1px 0 var(--night-rule);
+  background: var(--night-raised);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--chalk-soft);
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  white-space: nowrap;
+}
+
+.roots td {
+  padding: 0.2rem 0.6rem;
+  border-top: 1px solid var(--night-rule);
+  white-space: nowrap;
+}
+
+.roots td:first-child {
+  color: var(--chalk-soft);
+  text-align: right;
+}
+
+.roots tr.now td {
+  background: rgb(51 140 237 / 0.12);
+}
+
+.roots .zeros {
+  color: var(--chalk-soft);
+  opacity: 0.6;
+}
+
+.roots .r b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+.roots .settled {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+.roots .moving {
+  color: var(--chalk-soft);
+  opacity: 0.55;
+}
+
+.roots .dead {
+  color: var(--rim);
+}
+
+/* ------------------------------------------------------------ workbook */
+
+.briggs .working .eq {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.action .hint {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.action input[type='text'] {
+  width: 7rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: var(--ink);
+}
+
+.my-row {
+  margin-top: 0.4rem;
+}
+
+.my-row-title {
+  margin: 0 0 0.3rem;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.my-row-score {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.my-table td {
+  vertical-align: top;
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.my-table td.wrong .yours {
+  color: var(--pencil);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.my-table td .book {
+  display: block;
+  font-size: 0.75em;
+  color: var(--pencil);
+}
+
+/* ------------------------------------------------------------ the chart */
+
+.errors .chart .taken {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 2;
+}
+
+.errors .chart .ahead {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+  opacity: 0.55;
+}
+
+.errors .chart .pt {
+  fill: var(--lens);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.errors .chart .safe {
+  stroke: var(--good);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.errors .chart .safe-label {
+  fill: var(--chalk-soft);
+  font-size: 11px;
+}
