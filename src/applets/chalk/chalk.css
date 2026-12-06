@@ -1,0 +1,642 @@
+:root {
+  --tape: #e9c349; /* steel tape, painted yellow */
+  --asphalt: #1c1f23;
+}
+
+.chalk {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'yard book';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.chalk > * {
+  min-width: 0;
+}
+
+.intro {
+  grid-area: intro;
+}
+.yard {
+  grid-area: yard;
+}
+.notebook {
+  grid-area: book;
+}
+
+@media (max-width: 1180px) {
+  .chalk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'yard' 'book';
+  }
+}
+
+@media (min-width: 1181px) {
+  .notebook {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ the yard */
+
+.yard {
+  padding: 1rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'text lens'
+    'actions lens';
+  gap: 0.75rem 1rem;
+  align-items: start;
+  min-height: 12rem;
+}
+
+.step-text {
+  grid-area: text;
+}
+.step-actions {
+  grid-area: actions;
+}
+.lens-col {
+  grid-area: lens;
+}
+
+.step-text {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.step-text > * {
+  margin: 0;
+}
+
+.step-count {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--chalk-soft);
+}
+
+.step-text h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.step-how {
+  color: var(--chalk-soft);
+  max-width: 62ch;
+}
+
+.last {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--chalk-soft);
+  border-left: 2px solid var(--tape);
+  padding-left: 0.6rem;
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.readouts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.readouts:empty {
+  display: none;
+}
+
+.readouts li {
+  display: grid;
+  grid-template-columns: 7.5rem 6rem 7rem auto;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+
+.readouts .from {
+  color: var(--chalk-soft);
+}
+
+.readouts .read {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--tape);
+}
+
+.readouts .want {
+  color: var(--chalk-soft);
+}
+
+.readouts .off {
+  color: var(--chalk-soft);
+}
+
+.readouts .off::before {
+  content: '○ ';
+}
+
+.readouts li.ok .off {
+  color: var(--good);
+}
+
+.readouts li.ok .off::before {
+  content: '✓ ';
+}
+
+@media (max-width: 560px) {
+  .readouts li {
+    grid-template-columns: auto auto;
+    gap: 0 0.75rem;
+  }
+}
+
+.tri-choices {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tri {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--night-rule);
+  background: var(--night-raised);
+  cursor: pointer;
+}
+
+.tri:hover {
+  border-color: var(--chalk-soft);
+}
+
+.tri b {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tri span {
+  font-size: 0.88rem;
+  color: var(--chalk-soft);
+}
+
+.tri strong {
+  color: var(--chalk);
+}
+
+.tri.suggested {
+  border-color: var(--tape);
+}
+
+.diag p {
+  margin: 0 0 0.4rem;
+}
+
+.diag .eq {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.diag .small {
+  font-size: 0.82rem;
+  color: var(--chalk-soft);
+}
+
+.verdict-night {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ the loupe */
+
+.lens-col {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+
+.loupe {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--asphalt);
+  box-shadow:
+    0 0 0 3px var(--night-rule),
+    0 0 0 4px var(--chalk-soft),
+    0 10px 24px -10px #000;
+  touch-action: none;
+  cursor: grab;
+}
+
+.loupe:active {
+  cursor: grabbing;
+}
+
+.loupe svg {
+  display: block;
+}
+
+.loupe-tape {
+  stroke: var(--tape);
+}
+
+.loupe-tick {
+  stroke: #1d1a12;
+  stroke-width: 1;
+}
+
+.loupe-num {
+  fill: var(--chalk-soft);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.loupe-num.foot {
+  fill: var(--chalk);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.loupe-target {
+  stroke: #d0391b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.loupe-pin {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+}
+
+.loupe-cross {
+  stroke: var(--chalk);
+  stroke-width: 1;
+}
+
+.loupe-cap {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--chalk-soft);
+}
+
+.nudge {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.nudge-btn {
+  min-width: 2.4rem;
+  height: 2.2rem;
+  border-radius: 6px;
+  border: 1px solid var(--night-rule);
+  background: var(--night-raised);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.nudge-btn:hover {
+  border-color: var(--chalk-soft);
+}
+
+/* On a phone the loupe sits beside the buttons, so the court stays close by. */
+@media (max-width: 560px) {
+  .step-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'text text'
+      'lens actions';
+    min-height: 0;
+  }
+  .step-card:has(.lens-col[hidden]) {
+    grid-template-areas:
+      'text text'
+      'actions actions';
+  }
+  .step-card:has(.lens-col:not([hidden])) .step-actions {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: center;
+  }
+  .loupe {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ------------------------------------------------------------ the court */
+
+.key.arrow {
+  position: relative;
+}
+
+.key.arrow::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  border: 4px solid transparent;
+  border-left: 5px solid var(--c);
+}
+
+.court {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--asphalt);
+}
+
+.court.placing {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.court svg {
+  display: block;
+}
+
+.court .fence-rail {
+  stroke: #6a707a;
+  stroke-width: 2;
+}
+
+.court .fence-label,
+.court .stake-label,
+.court .tape-label {
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--asphalt);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.court .fence-label {
+  fill: #8a909a;
+}
+
+.court .chalk {
+  stroke: var(--chalk);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.92;
+}
+
+.court .chalk.dashed {
+  stroke-dasharray: 5 6;
+}
+
+.court .bp {
+  stroke: var(--lens);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 5;
+  fill: none;
+}
+
+.court .bp-dot {
+  fill: var(--asphalt);
+  stroke: var(--lens);
+  stroke-width: 2;
+}
+
+.court .err {
+  stroke: var(--rim);
+  stroke-width: 2;
+}
+
+.court .tri {
+  stroke: var(--tape);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.55;
+}
+
+.court .sight {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.7;
+}
+
+.court .tape {
+  stroke: var(--tape);
+  stroke-width: 2;
+}
+
+.court .target-arc {
+  stroke: var(--tape);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  fill: none;
+  opacity: 0.6;
+}
+
+.court .target-tick {
+  stroke: var(--tape);
+  stroke-width: 2;
+}
+
+.court .tape-label {
+  fill: var(--tape);
+  font-variant-numeric: tabular-nums;
+}
+
+.court .stake {
+  fill: var(--asphalt);
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.court .cross {
+  stroke: var(--tape);
+  stroke-width: 2;
+}
+
+.court .stake-label {
+  fill: var(--chalk);
+  font-weight: 600;
+}
+
+.court .stake-label.active {
+  fill: var(--tape);
+}
+
+.court .pin-halo {
+  fill: rgb(233 195 73 / 0.12);
+  stroke: none;
+}
+
+.court .pin-ring {
+  fill: none;
+  stroke: var(--tape);
+  stroke-width: 2;
+}
+
+/* ------------------------------------------------------------ the notebook */
+
+.notebook {
+  align-content: start;
+}
+
+.nb-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.crew {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.crew-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.crew-note {
+  margin: 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.notebook .choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 18px;
+  background: var(--paper-deep);
+  justify-self: start;
+}
+
+.notebook .choice button {
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.notebook .choice button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.plan summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.plan dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+}
+
+.plan dt {
+  color: var(--ink-soft);
+}
+
+.plan dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.plan-note {
+  grid-column: 1 / -1;
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.working:empty::before {
+  content: 'Nothing staked yet.';
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-left: -1.4rem;
+}
+
+#audit-table td:not(:first-child),
+#audit-table th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#audit-table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+#audit-table tbody + thead th {
+  padding-top: 0.9rem;
+}
+
+#audit-table tr.worst td {
+  color: var(--pencil);
+  font-weight: 700;
+}
+
+.lesson {
+  margin: 0;
+  font-size: 0.95rem;
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chalk, String &amp; Stake · GlassBox</title>
+    <meta
+      name="description"
+      content="Lay out a half court with tapes, stakes and a 3-4-5 triangle, check it with the diagonals, then audit it against the blueprint."
+    />
+    <link rel="stylesheet" href="../../src/styles/base.css" />
+    <script type="module" src="../../src/applets/chalk/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="../../"><b>Glass</b>Box</a>
+      <span>Geometry you can stand on</span>
+    </header>
+
+    <main class="chalk">
+      <section class="intro">
+        <h1>Chalk, String &amp; Stake</h1>
+        <p class="lede">
+          A crew with two tapes, a bag of stakes and a ball of string can lay out a court as square as any laser. Every
+          mark is either a tape pulled along a line, or two tapes from two stakes crossing at one spot. That second trick,
+          with tapes of 3, 4 and 5, is how you make a right angle. The catch: no stake goes in exactly where you held it.
+        </p>
+      </section>
+
+      <section class="night yard" aria-labelledby="step-title">
+        <div class="step-card">
+          <div class="step-text" aria-live="polite">
+            <p class="step-count" id="step-count"></p>
+            <h2 id="step-title"></h2>
+            <p class="step-how" id="step-how"></p>
+            <p class="last" id="last" hidden></p>
+            <ul class="readouts" id="readouts"></ul>
+            <div class="step-body" id="step-body"></div>
+          </div>
+          <div class="step-actions" id="step-actions"></div>
+          <div class="lens-col" id="lens-col">
+            <div id="loupe" class="loupe" tabindex="0" aria-label="Close-up: drag or use the arrow keys to move the stake an eighth of an inch at a time"></div>
+            <p class="loupe-cap">Close-up, about a foot across</p>
+            <div class="nudge" id="nudge" role="group" aria-label="Nudge the stake"></div>
+          </div>
+        </div>
+        <ul class="legend" id="legend">
+          <li><span class="key" style="--c: var(--chalk)"></span>chalk</li>
+          <li><span class="key" style="--c: var(--tape)"></span>tape</li>
+          <li><span class="key dash" style="--c: var(--tape)"></span>where the tape mark falls</li>
+          <li><span class="key dot hollow" style="--c: var(--chalk)"></span>stake</li>
+          <li class="audit-key" hidden><span class="key dash" style="--c: var(--lens)"></span>blueprint</li>
+          <li class="audit-key" hidden><span class="key arrow" style="--c: var(--rim)"></span>error, magnified ×<span id="mag"></span></li>
+        </ul>
+        <div id="court" class="court" tabindex="0" aria-label="The yard. Drag the stake, or use the arrow keys to nudge it."></div>
+      </section>
+
+      <section class="paper workbook notebook" aria-labelledby="nb-title">
+        <h2 class="nb-title" id="nb-title">Crew notebook</h2>
+        <div class="crew">
+          <span class="crew-label" id="crew-label">The crew</span>
+          <div class="choice" role="radiogroup" aria-labelledby="crew-label" id="crew"></div>
+          <p class="crew-note" id="crew-note"></p>
+        </div>
+        <details class="plan">
+          <summary>The blueprint</summary>
+          <dl id="plan"></dl>
+        </details>
+        <h3 class="working-title">Working</h3>
+        <ol id="working" class="working"></ol>
+        <div id="audit" hidden>
+          <h3 class="working-title">Audit against the blueprint</h3>
+          <table class="budget" id="audit-table"></table>
+          <p class="verdict" id="verdict"></p>
+          <p class="lesson" id="lesson"></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

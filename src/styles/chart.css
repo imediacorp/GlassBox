@@ -83,3 +83,52 @@
 .data-table td:first-child {
   text-align: left;
 }
+
+/* Legends: a short line, dash or dot beside each series name. */
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding: 0;
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--chalk-soft);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.key {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--c);
+  border-radius: 1px;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+}
+
+.key.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.key.dot.hollow,
+.key.ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--c);
+}
+
+.key.dash {
+  height: 0;
+  background: transparent;
+  border-top: 2px dashed var(--c);
+}
