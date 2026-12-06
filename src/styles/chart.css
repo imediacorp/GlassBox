@@ -1,0 +1,85 @@
+/* Shared chart anatomy: recessive grid and axes, crosshair, tooltip, table view. */
+
+.chart {
+  position: relative;
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.chart .grid {
+  stroke: var(--night-rule);
+  stroke-width: 1;
+}
+
+.chart .axis {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .axis-title {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .crosshair {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+}
+
+.chart .hover-dot {
+  fill: var(--lens);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.chart-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  width: 170px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.4);
+}
+
+.chart-tip span {
+  color: var(--chalk-soft);
+  font-size: 0.72rem;
+}
+
+.chart-table {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--chalk-soft);
+}
+
+.chart-table summary {
+  cursor: pointer;
+}
+
+.data-table {
+  margin-top: 0.4rem;
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  text-align: right;
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid var(--night-rule);
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+}

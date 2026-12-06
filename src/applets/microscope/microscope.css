@@ -1,0 +1,349 @@
+:root {
+  --book: #00a888; /* the book's interpolated answer */
+  --row-avg: #d28e05; /* what a row-average mean difference would give */
+}
+
+.micro {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'controls work'
+    'scope work'
+    'fail work';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.micro > * {
+  min-width: 0;
+}
+
+.intro {
+  grid-area: intro;
+}
+.controls {
+  grid-area: controls;
+}
+.workbook {
+  grid-area: work;
+}
+.scope {
+  grid-area: scope;
+}
+.fail {
+  grid-area: fail;
+}
+
+@media (max-width: 1180px) {
+  .micro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'controls' 'work' 'scope' 'fail';
+  }
+}
+
+@media (min-width: 1181px) {
+  .workbook {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ controls */
+
+.controls {
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  justify-self: start;
+}
+
+.choice button {
+  border: 0;
+  background: transparent;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--chalk-soft);
+  white-space: nowrap;
+}
+
+.choice button[aria-checked='true'] {
+  background: var(--chalk);
+  color: var(--night);
+  font-weight: 600;
+}
+
+.arg-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .arg-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.arg-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.arg-fields input {
+  width: 4.2rem;
+  padding: 0.25rem 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arg-fields input.wide {
+  width: 6.5rem;
+}
+
+.arg-fields input[aria-invalid='true'] {
+  border-color: var(--rim);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.presets button {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--night-rule);
+  background: transparent;
+  color: var(--chalk-soft);
+  cursor: pointer;
+}
+
+.presets button:hover {
+  color: var(--chalk);
+  border-color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ workbook extras */
+
+.practice {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------ night panels */
+
+.scope,
+.fail {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.scope h2,
+.fail h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.scope h3.sub {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.1rem;
+  margin: 1.4rem 0 0.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--night-rule);
+}
+
+.panel-lede {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--chalk-soft);
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding: 0;
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--chalk-soft);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.key {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--c);
+  border-radius: 1px;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+}
+
+.key.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.key.dot.hollow,
+.key.ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--c);
+}
+
+.key.dash {
+  height: 0;
+  background: transparent;
+  border-top: 2px dashed var(--c);
+}
+
+.chart .printed-dot {
+  fill: var(--night);
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+}
+
+.chart .ringed {
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.chart .arg-rule {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.chart .band {
+  fill: var(--chalk);
+  opacity: 0.07;
+}
+
+.chart .band-label {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .limit {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.chart .annot {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .annot.strong {
+  fill: var(--chalk);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.chart-tip .hint {
+  color: var(--chalk-soft);
+  font-size: 0.72rem;
+}
+
+#failure svg {
+  cursor: pointer;
+}
+
+.zoom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .zoom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.zoom-buttons {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.zoom-buttons .btn {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+}
+
+.zoom-readout {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--chalk-soft);
+}
+
+.zoom-readout b {
+  color: var(--chalk);
+}
+
+.row-avg-toggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--chalk-soft);
+}

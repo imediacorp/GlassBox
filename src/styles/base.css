@@ -164,6 +164,11 @@ input[type='range'] {
   width: 100%;
 }
 
+/* The hidden attribute always wins over a component's own display rule. */
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -287,6 +292,16 @@ input[type='range'] {
   border-radius: 3px;
   color: var(--ink);
   font-weight: 700;
+}
+
+.book-table .hl-also {
+  box-shadow: inset 0 0 0 1.5px var(--pencil);
+  border-radius: 3px;
+}
+
+.book-table .md-hidden {
+  filter: blur(3.5px);
+  user-select: none;
 }
 
 .book-table .faint {

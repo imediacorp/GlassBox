@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Mean Difference Microscope · GlassBox</title>
+    <meta
+      name="description"
+      content="Zoom in between two rows of a five-figure table until the curve turns into a straight line, and see exactly how much the book's mean differences miss by."
+    />
+    <link rel="stylesheet" href="../../src/styles/base.css" />
+    <script type="module" src="../../src/applets/microscope/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="../../"><b>Glass</b>Box</a>
+      <span>Filling in between the lines</span>
+    </header>
+
+    <main class="micro">
+      <section class="intro">
+        <h1>The Mean Difference Microscope</h1>
+        <p class="lede">
+          A table can't print every number, so the book prints a value every few steps and has you fill in between with a
+          straight line: the mean differences down the right-hand edge. That only works because a smooth curve, looked at
+          closely enough, is straight. Zoom in and watch it happen, then see where it stops being true.
+        </p>
+      </section>
+
+      <section class="night controls" aria-label="Choose a look-up">
+        <div class="choice" role="radiogroup" aria-label="Table" id="table-choice"></div>
+        <div class="arg-row">
+          <div class="arg-fields" id="arg-fields"></div>
+          <input id="arg-slider" type="range" min="0" step="1" aria-label="Move along the table" />
+        </div>
+        <div class="presets" id="presets" aria-label="Examples"></div>
+      </section>
+
+      <section class="paper workbook" aria-live="polite">
+        <div id="table-host" class="table-host"></div>
+        <h2 class="working-title">Working</h2>
+        <ol id="working" class="working"></ol>
+        <div id="action" class="action"></div>
+        <label class="practice"><input type="checkbox" id="practice" checked /> Interpolate it myself before the book shows its differences</label>
+      </section>
+
+      <section class="night scope" aria-labelledby="scope-title">
+        <h2 id="scope-title">The microscope</h2>
+        <ul class="legend">
+          <li><span class="key" style="--c: var(--lens)"></span>true curve</li>
+          <li><span class="key" style="--c: var(--rim)"></span>straight line through the two printed entries</li>
+          <li><span class="key dot" style="--c: var(--book)"></span>the book's answer</li>
+          <li><span class="key dot hollow" style="--c: var(--chalk)"></span>printed entries</li>
+        </ul>
+        <div id="curve"></div>
+        <div class="zoom">
+          <div class="zoom-buttons" role="group" aria-label="Zoom presets">
+            <button class="btn quiet" data-zoom="table">Whole table</button>
+            <button class="btn quiet" data-zoom="row">One row</button>
+            <button class="btn quiet" data-zoom="step">One step</button>
+          </div>
+          <label class="field zoom-field"
+            ><span>Zoom</span><input id="zoom" type="range" min="0" max="1000" step="1" aria-describedby="zoom-readout"
+          /></label>
+          <p class="zoom-readout" id="zoom-readout"></p>
+        </div>
+
+        <h3 class="sub">The gap, magnified</h3>
+        <p class="panel-lede" id="gap-lede"></p>
+        <ul class="legend" id="gap-legend">
+          <li><span class="key" style="--c: var(--lens)"></span>true value (zero)</li>
+          <li><span class="key" style="--c: var(--rim)"></span>straight line</li>
+          <li><span class="key dot" style="--c: var(--book)"></span>the book's answer</li>
+          <li class="row-avg-key"><span class="key ring" style="--c: var(--row-avg)"></span>a row-average mean difference</li>
+        </ul>
+        <div id="gap"></div>
+        <label class="row-avg-toggle"><input type="checkbox" id="row-avg" checked /> Compare a single row-average block of mean differences</label>
+      </section>
+
+      <section class="night fail" aria-labelledby="fail-title">
+        <h2 id="fail-title">Where straight lines fail</h2>
+        <p class="panel-lede" id="fail-lede"></p>
+        <ul class="legend" id="fail-legend">
+          <li><span class="key" style="--c: var(--book)"></span>this table's rule</li>
+          <li><span class="key dash" style="--c: var(--row-avg)"></span>a single row-average block</li>
+        </ul>
+        <div id="failure"></div>
+      </section>
+    </main>
+  </body>
+</html>

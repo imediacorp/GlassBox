@@ -1,0 +1,148 @@
+/* The paper workbook: a table page, the working, and the action box. Shared by applets. */
+
+.workbook {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Grid items must be allowed to shrink so a wide table scrolls inside its page. */
+.workbook > * {
+  min-width: 0;
+}
+
+.table-host {
+  position: relative;
+}
+
+.table-host.closed .book-page {
+  filter: blur(4px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.table-host.closed::after {
+  content: attr(data-closed-msg);
+  position: absolute;
+  inset: 30% 12% auto;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  background: var(--paper);
+  border: 1px solid var(--paper-rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.4);
+}
+
+.working-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 0.75rem 0 0;
+  border-bottom: 1px solid var(--paper-rule);
+  padding-bottom: 0.25rem;
+}
+
+.working {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+
+.working li::marker {
+  color: var(--ink-soft);
+}
+
+.working .eq {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.working mark {
+  background: var(--marker);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+.working .aside {
+  display: block;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.action {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: var(--paper-deep);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.action p {
+  margin: 0;
+}
+
+.action .prompt {
+  font-weight: 600;
+}
+
+.action .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.action input[type='number'] {
+  width: 6.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: var(--ink);
+}
+
+.action .feedback {
+  font-style: italic;
+  color: var(--pencil);
+}
+
+.action .feedback.ok {
+  color: #2f6b1f;
+}
+
+.budget {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget td,
+.budget th {
+  padding: 0.25rem 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.budget td:last-child,
+.budget th:last-child {
+  text-align: right;
+}
+
+.budget tr.total td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+
+.verdict {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}

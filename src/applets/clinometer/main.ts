@@ -11,6 +11,8 @@
  * In both, the learner estimates before the book opens, and the error is broken
  * down by where it came from.
  */
+import '../../styles/workbook.css';
+import '../../styles/chart.css';
 import './clinometer.css';
 import { inverseLookup, lookup } from '../../engine/table';
 import { formatAngle, formatAngleFine, formatDecimal, tables } from '../../engine/tables';

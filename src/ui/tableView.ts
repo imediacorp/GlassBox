@@ -13,6 +13,10 @@ export interface TableHighlight {
   cell?: boolean;
   /** Ring this difference column (1..subdivisions-1). */
   k?: number;
+  /** Lightly ring a second cell, e.g. the next entry, to show both ends of a step. */
+  also?: { row: number; column: number };
+  /** Blur the difference columns: it's the learner's turn to interpolate. */
+  hideParts?: boolean;
 }
 
 export class TableView {
@@ -68,7 +72,13 @@ export class TableView {
       row.cells.forEach((units, c) => {
         const { whole, figures } = spec.splitValue(units);
         const showWhole = whole !== '' && (c === 0 || whole !== rowWhole);
-        const cls = [isRow && 'hl-row', hl.column === c && 'hl-col', isRow && hl.column === c && hl.cell && 'hl-cell']
+        const isAlso = hl.also?.row === r && hl.also.column === c;
+        const cls = [
+          isRow && 'hl-row',
+          hl.column === c && 'hl-col',
+          isRow && hl.column === c && hl.cell && 'hl-cell',
+          isAlso && 'hl-also',
+        ]
           .filter(Boolean)
           .join(' ');
         html += `<td${cls ? ` class="${cls}"` : ''}>${showWhole ? `<span class="whole">${whole}·</span>` : ''}${figures}</td>`;
@@ -78,10 +88,19 @@ export class TableView {
       const unreliable = row.maxInterpolationError > 3;
       parts.forEach((p, i) => {
         const k = i + 1;
-        const cls = ['md', k === 1 && 'md-first', isRow && 'hl-row', hl.k === k && 'hl-col', isRow && hl.k === k && 'hl-md']
+        const cls = [
+          'md',
+          k === 1 && 'md-first',
+          hl.hideParts && 'md-hidden',
+          isRow && 'hl-row',
+          !hl.hideParts && hl.k === k && 'hl-col',
+          !hl.hideParts && isRow && hl.k === k && 'hl-md',
+        ]
           .filter(Boolean)
           .join(' ');
-        const text = unreliable || !Number.isFinite(p) ? '·' : String(Math.abs(p));
+        let text = unreliable || !Number.isFinite(p) ? '·' : String(Math.abs(p));
+        // Hidden means hidden: a same-width placeholder, so the blur gives nothing away.
+        if (hl.hideParts && text !== '·') text = '0'.repeat(text.length);
         html += `<td class="${cls}">${text}</td>`;
       });
       html += '</tr>';
