@@ -13,15 +13,42 @@ npm test         # engine and model tests
 npm run build    # static site in dist/, ready for GitHub Pages
 ```
 
+## The applets
+
+Each applet asks for an estimate first, opens the book only after that, and then
+checks the answer against the world.
+
+| Applet | Habit of mind | Docs |
+|---|---|---|
+| [The Virtual Clinometer](https://imediacorp.github.io/GlassBox/applets/clinometer/) | Rise over run: set a rim at 10 ft, or measure one, with the tangent table | [docs](docs/clinometer.md) |
+| [The Mean Difference Microscope](https://imediacorp.github.io/GlassBox/applets/microscope/) | Zoom in until the curve between two printed entries is a straight line, and see where it stops being one | [docs](docs/microscope.md) |
+| [Chalk, String & Stake](https://imediacorp.github.io/GlassBox/applets/chalk/) | Lay out a square half court with 3-4-5 triangles, tapes and stakes | [docs](docs/chalk.md) |
+| [Sun & Shadow](https://imediacorp.github.io/GlassBox/applets/sun/) | Find true north from a stake's shadow, then turn the court out of the glare | [docs](docs/sun.md) |
+| [Characteristic First](https://imediacorp.github.io/GlassBox/applets/characteristic/) | Settle the power of ten before opening the log table | [docs](docs/characteristic.md) |
+| [Build Your Own Castle Table](https://imediacorp.github.io/GlassBox/applets/briggs/) | Make a logarithm from square roots, as Henry Briggs did | [docs](docs/briggs.md) |
+
+Every applet keeps its setup in the URL, so a video can link straight to it, for
+example `applets/sun/?lat=51&day=172`. The full list of settings is in
+[docs/README.md](docs/README.md#settings-at-a-glance).
+
+## Documentation
+
+- [docs/](docs/README.md): one page per applet (steps, controls, URL parameters,
+  tunable constants, model limits, files)
+- [The table engine](docs/engine.md)
+- [Development guide](docs/development.md): adding an applet, conventions,
+  deploying
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `src/engine/` | The Castle table engine: builds five-figure tables (logs, natural sin/cos/tan) in the book's layout, and traces every look-up step, forward and inverse. |
 | `src/ui/` | Shared pieces: the book-page table view, feet-and-inches formatting. |
-| `src/styles/base.css` | The two materials: *paper* for the book, *night* for the digital lens. |
+| `src/styles/` | `base.css`: the two materials, *paper* for the book and *night* for the digital lens. `workbook.css` and `chart.css`: shared applet and chart styles. |
 | `applets/<name>/index.html` | One page per applet, so each can be linked from a video description. Register new pages in `vite.config.ts`. |
-| `src/applets/<name>/` | The applet's code. |
+| `src/applets/<name>/` | The applet's code: `main.ts`, a pure `model.ts` with tests, drawing modules, styles. |
+| `docs/` | Documentation. |
 
 ## Notes on the tables
 
