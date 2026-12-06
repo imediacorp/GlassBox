@@ -1,0 +1,301 @@
+/*
+ * GlassBox: two materials.
+ * Paper: the book's pages, warm and printed. Night: the digital lens, dark and exact.
+ */
+:root {
+  --paper: #efe6d2;
+  --paper-deep: #e4d7ba;
+  --paper-rule: #c9b893;
+  --ink: #2a2119;
+  --ink-soft: #6b5d4d;
+  --pencil: #a8361b; /* red-pencil marks on the page */
+  --pencil-wash: rgb(168 54 27 / 0.1);
+  --marker: rgb(236 196 72 / 0.45); /* highlighter */
+
+  --night: #16181c;
+  --night-raised: #1e2126;
+  --night-rule: #2e3238;
+  --chalk: #ecebe6;
+  --chalk-soft: #a3a3a0;
+  --lens: #338ced; /* the digital instrument: sight lines, charts */
+  --rim: #e76624; /* the hoop */
+  --good: #0aac23;
+
+  --serif: Cardo, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 10px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background: #0f1013;
+  color: var(--chalk);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lens);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ site bar */
+
+.site-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--night-rule);
+  font-size: 0.9rem;
+  color: var(--chalk-soft);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--chalk);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.brand b {
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------ materials */
+
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 1px var(--paper-rule),
+    0 1px 0 rgb(0 0 0 / 0.3),
+    0 12px 30px -12px rgb(0 0 0 / 0.6);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgb(150 110 50 / 0.12), transparent 55%);
+}
+
+.night {
+  background: var(--night);
+  border: 1px solid var(--night-rule);
+  border-radius: var(--radius);
+}
+
+/* ------------------------------------------------------------ buttons & fields */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--lens);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn.quiet {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+  font-weight: 500;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paper .btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.paper .btn.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.field {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--chalk-soft);
+}
+
+.field output {
+  color: var(--chalk);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  accent-color: var(--lens);
+  width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ the printed table */
+
+.book-page {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+.book-page figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.book-page figcaption small {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.book-scroll {
+  overflow-x: auto;
+}
+
+.book-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.86rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.book-table th,
+.book-table td {
+  padding: 0.22rem 0.3rem;
+  text-align: right;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.book-table thead th {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--ink);
+}
+
+.book-table thead tr.group th {
+  border-bottom: none;
+  font-size: 0.72rem;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.book-table tbody th {
+  text-align: left;
+  font-weight: 700;
+  padding-right: 0.6rem;
+}
+
+.book-table tbody tr:nth-child(3n) td,
+.book-table tbody tr:nth-child(3n) th {
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.book-table .md-first {
+  border-left: 3px double var(--ink);
+  padding-left: 0.5rem;
+}
+
+.book-table .md {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.book-table .whole {
+  font-size: 0.72em;
+  color: var(--ink-soft);
+  margin-right: 0.05em;
+}
+
+.book-table .hl-row {
+  background: var(--pencil-wash);
+}
+
+.book-table .hl-col {
+  background: var(--pencil-wash);
+}
+
+.book-table .hl-row.hl-col {
+  background: rgb(168 54 27 / 0.18);
+}
+
+.book-table .hl-cell {
+  background: var(--marker);
+  box-shadow: inset 0 0 0 2px var(--pencil);
+  border-radius: 3px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.book-table .hl-md {
+  background: var(--marker);
+  box-shadow: inset 0 0 0 2px var(--pencil);
+  border-radius: 3px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.book-table .faint {
+  opacity: 0.35;
+}
+
+.book-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}

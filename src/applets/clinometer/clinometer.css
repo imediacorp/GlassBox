@@ -1,0 +1,513 @@
+.clino {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'lens work'
+    'error work';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.intro {
+  grid-area: intro;
+}
+.lens {
+  grid-area: lens;
+}
+.workbook {
+  grid-area: work;
+}
+.error-panel {
+  grid-area: error;
+}
+
+@media (max-width: 1180px) {
+  .clino {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'lens' 'work' 'error';
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0 0 1.1rem;
+  max-width: 70ch;
+  color: var(--chalk-soft);
+}
+
+.modes {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--night);
+  border: 1px solid var(--night-rule);
+}
+
+.modes button {
+  border: 0;
+  background: transparent;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--chalk-soft);
+}
+
+.modes button[aria-selected='true'] {
+  background: var(--chalk);
+  color: var(--night);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------ the lens */
+
+.lens {
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.scene {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.scene .scene-tick {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.scene .scene-label {
+  font-size: 12px;
+  fill: var(--chalk-soft);
+}
+
+.scene .scene-tape {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #e9c349;
+}
+
+.scene .scene-handle {
+  fill: var(--night);
+  stroke: var(--chalk);
+  stroke-width: 2;
+  cursor: ew-resize;
+}
+
+.scene .scene-handle:hover {
+  fill: var(--lens);
+}
+
+.lens-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .lens-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .controls {
+    grid-column: 1 / -1;
+  }
+}
+
+.eyepiece-wrap {
+  position: relative;
+  width: 168px;
+  height: 168px;
+}
+
+.eyepiece {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  display: block;
+  background: #101215;
+  box-shadow:
+    0 0 0 3px #2a2d33,
+    0 0 0 6px #111,
+    inset 0 0 30px rgb(0 0 0 / 0.9);
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.eyepiece.idle {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.eyepiece-label {
+  position: absolute;
+  bottom: -1.3rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chalk-soft);
+}
+
+.dial {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 9.5rem;
+}
+
+.dial-label,
+.dial-sub {
+  font-size: 0.75rem;
+  color: var(--chalk-soft);
+}
+
+.dial-value {
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--lens);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.controls select {
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  border-radius: 6px;
+  padding: 0.3rem 0.4rem;
+}
+
+/* ------------------------------------------------------------ the workbook */
+
+.workbook {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Grid items must be allowed to shrink so the wide table scrolls inside its page. */
+.clino > *,
+.workbook > *,
+.lens > *,
+.lens-row > * {
+  min-width: 0;
+}
+
+.table-host {
+  position: relative;
+}
+
+.table-host.closed .book-page {
+  filter: blur(4px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.table-host.closed::after {
+  content: 'Estimate first. The book stays shut until you know roughly what to expect.';
+  position: absolute;
+  inset: 30% 12% auto;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  background: var(--paper);
+  border: 1px solid var(--paper-rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.4);
+}
+
+.working-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 0.75rem 0 0;
+  border-bottom: 1px solid var(--paper-rule);
+  padding-bottom: 0.25rem;
+}
+
+.working {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+
+.working li::marker {
+  color: var(--ink-soft);
+}
+
+.working .eq {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.working mark {
+  background: var(--marker);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+.working .aside {
+  display: block;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.action {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: var(--paper-deep);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.action p {
+  margin: 0;
+}
+
+.action .prompt {
+  font-weight: 600;
+}
+
+.action .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.action input[type='number'] {
+  width: 6.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: var(--ink);
+}
+
+.action .feedback {
+  font-style: italic;
+  color: var(--pencil);
+}
+
+.action .feedback.ok {
+  color: #2f6b1f;
+}
+
+.budget {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget td,
+.budget th {
+  padding: 0.25rem 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.budget td:last-child,
+.budget th:last-child {
+  text-align: right;
+}
+
+.budget tr.total td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+
+.verdict {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+/* ------------------------------------------------------------ error panel */
+
+.error-panel {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.error-panel h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.error-lede {
+  margin: 0.3rem 0 0.6rem;
+  color: var(--chalk-soft);
+  font-size: 0.92rem;
+}
+
+.chart {
+  position: relative;
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.chart .grid {
+  stroke: var(--night-rule);
+  stroke-width: 1;
+}
+
+.chart .axis {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .axis-title {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .series {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .you-dot {
+  fill: var(--lens);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.chart .best-dot {
+  fill: var(--night);
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.chart .best-rule {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.chart .annot {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.chart .annot.strong {
+  fill: var(--chalk);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.chart .crosshair {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+}
+
+.chart .hover-dot {
+  fill: var(--lens);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.chart-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  width: 170px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.4);
+}
+
+.chart-tip span {
+  color: var(--chalk-soft);
+  font-size: 0.72rem;
+}
+
+.chart-table {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--chalk-soft);
+}
+
+.chart-table summary {
+  cursor: pointer;
+}
+
+.data-table {
+  margin-top: 0.4rem;
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  text-align: right;
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid var(--night-rule);
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+}
+
+/* ------------------------------------------------------------ narrow screens */
+
+.modes button {
+  white-space: nowrap;
+}
+
+.eyepiece-wrap {
+  margin-bottom: 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .modes {
+    display: flex;
+  }
+  .modes button {
+    flex: 1;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}

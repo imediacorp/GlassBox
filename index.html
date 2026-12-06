@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GlassBox: mathematics you can see through</title>
+    <meta
+      name="description"
+      content="Companion applets for the GlassBox videos: old tools, modern lenses, and the habits of mind the calculator hid."
+    />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <style>
+      .hub {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+      }
+      .hub h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        line-height: 1.05;
+        margin: 0 0 1rem;
+        max-width: 16ch;
+      }
+      .hub .lede {
+        max-width: 60ch;
+        color: var(--chalk-soft);
+        font-size: 1.1rem;
+        margin: 0 0 2.5rem;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .card {
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+        padding: 1.25rem;
+        height: 100%;
+        text-decoration: none;
+      }
+      .card h2 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin: 0;
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.92rem;
+      }
+      .card .habit {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      a.card.paper:hover {
+        transform: translateY(-2px);
+      }
+      a.card.paper {
+        transition: transform 0.15s;
+      }
+      a.card.paper .habit {
+        color: var(--pencil);
+      }
+      .card.night {
+        color: var(--chalk-soft);
+      }
+      .card.night .habit {
+        color: var(--chalk-soft);
+      }
+      .card.night h2 {
+        color: var(--chalk);
+      }
+      .soon {
+        justify-self: start;
+        font-size: 0.75rem;
+        border: 1px solid var(--night-rule);
+        border-radius: 999px;
+        padding: 0.1rem 0.6rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="./"><b>Glass</b>Box</a>
+      <span>Old tools, modern lenses</span>
+    </header>
+    <main class="hub">
+      <h1>Mathematics you can see through.</h1>
+      <p class="lede">
+        Before the pocket calculator, a sixty-page book of five-figure tables carried centuries of human calculation. Using
+        it meant knowing roughly how big an answer should be, filling in between the lines, and seeing every step. These
+        applets go with the videos: each one opens up a single mechanism so you can watch it work.
+      </p>
+      <ul class="cards">
+        <li>
+          <a class="card paper" href="./applets/clinometer/">
+            <span class="habit">Error propagation · tangents</span>
+            <h2>The Virtual Clinometer</h2>
+            <p>Set a basketball rim at exactly ten feet using a baseline, a sighting angle, and a table of tangents. Then find out how much a misread degree costs.</p>
+          </a>
+        </li>
+        <li>
+          <div class="card night">
+            <span class="habit">Interpolation</span>
+            <h2>The Mean Difference Microscope</h2>
+            <p>Zoom in between two rows of the table until the curve turns into a straight line.</p>
+            <span class="soon">Coming soon</span>
+          </div>
+        </li>
+        <li>
+          <div class="card night">
+            <span class="habit">Construction</span>
+            <h2>Chalk, String &amp; Stake</h2>
+            <p>Lay out a court with a 3-4-5 triangle and diagonal checks, then audit it against the blueprint.</p>
+            <span class="soon">Coming soon</span>
+          </div>
+        </li>
+        <li>
+          <div class="card night">
+            <span class="habit">Astronomy · trig</span>
+            <h2>Sun &amp; Shadow</h2>
+            <p>Find true north from a stake's shadow and turn the court so nobody shoots into the sun.</p>
+            <span class="soon">Coming soon</span>
+          </div>
+        </li>
+        <li>
+          <div class="card night">
+            <span class="habit">Number sense</span>
+            <h2>Characteristic First</h2>
+            <p>The answer stays locked until you can say how big it ought to be.</p>
+            <span class="soon">Coming soon</span>
+          </div>
+        </li>
+        <li>
+          <div class="card night">
+            <span class="habit">Algorithms</span>
+            <h2>Build Your Own Castle Table</h2>
+            <p>Compute five-figure logarithms by Briggs' method of repeated square roots, and watch the digits settle.</p>
+            <span class="soon">Coming soon</span>
+          </div>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
