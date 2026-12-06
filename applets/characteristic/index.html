@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Characteristic First · GlassBox</title>
+    <meta
+      name="description"
+      content="Work real problems with five-figure logarithms. The table only knows digits; the answer stays locked until you can say how big it ought to be."
+    />
+    <link rel="stylesheet" href="../../src/styles/base.css" />
+    <script type="module" src="../../src/applets/characteristic/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="../../"><b>Glass</b>Box</a>
+      <span>How big, before how much</span>
+    </header>
+
+    <main class="charf">
+      <section class="intro">
+        <h1>Characteristic First</h1>
+        <p class="lede">
+          A table of logarithms knows digits and nothing else: 2, 20 and 0.002 share a line in the book. The whole-number
+          part of a logarithm, its <em>characteristic</em>, says how big the number is, and the book leaves that to you.
+          So does every calculator user who has ever been out by a factor of a thousand. Here the answer stays locked until
+          you can say how big it ought to be.
+        </p>
+      </section>
+
+      <section class="night problems" aria-label="Problems">
+        <div class="choice" role="radiogroup" aria-label="Problem" id="problem-choice"></div>
+        <h2 id="problem-title"></h2>
+        <p class="story" id="story"></p>
+        <p class="formula" id="formula"></p>
+      </section>
+
+      <section class="paper workbook" aria-live="polite">
+        <div
+          id="table-host"
+          class="table-host"
+          data-closed-msg="Characteristic first. The book only knows digits; say how big each number is and it will open."
+        ></div>
+        <h2 class="working-title">Working</h2>
+        <ol id="working" class="working"></ol>
+        <div id="action" class="action"></div>
+      </section>
+
+      <section class="night ruler-panel" aria-labelledby="ruler-title">
+        <h2 id="ruler-title">The ruler of powers of ten</h2>
+        <p class="panel-lede" id="ruler-lede"></p>
+        <ul class="legend" id="ruler-legend">
+          <li class="k-own"><span class="key dot hollow" style="--c: var(--chalk)"></span>each number</li>
+          <li class="k-chain"><span class="key" style="--c: var(--lens)"></span>its logarithm, laid end to end</li>
+          <li class="k-est"><span class="key diamond" style="--c: var(--chalk)"></span>your estimate</li>
+          <li class="k-ans"><span class="key dot" style="--c: var(--rim)"></span>the book's answer</li>
+        </ul>
+        <div id="ruler" class="ruler"></div>
+      </section>
+    </main>
+  </body>
+</html>

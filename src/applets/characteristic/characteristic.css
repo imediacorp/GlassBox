@@ -1,0 +1,304 @@
+.charf {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'problems work'
+    'ruler work';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.charf > * {
+  min-width: 0;
+}
+
+.intro {
+  grid-area: intro;
+}
+.problems {
+  grid-area: problems;
+}
+.workbook {
+  grid-area: work;
+}
+.ruler-panel {
+  grid-area: ruler;
+}
+
+@media (max-width: 1180px) {
+  .charf {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'problems' 'work' 'ruler';
+  }
+}
+
+@media (min-width: 1181px) {
+  .workbook {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--chalk-soft);
+}
+
+/* The bar over a negative characteristic. */
+.bar {
+  text-decoration: overline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ problems */
+
+.problems,
+.ruler-panel {
+  padding: 1rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.problems h2,
+.ruler-panel h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+  margin: 0.2rem 0 0;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.choice button {
+  border: 1px solid var(--night-rule);
+  background: transparent;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--chalk-soft);
+  font-size: 0.85rem;
+}
+
+.choice button[aria-checked='true'] {
+  background: var(--chalk);
+  border-color: var(--chalk);
+  color: var(--night);
+  font-weight: 600;
+}
+
+.story {
+  margin: 0;
+  color: var(--chalk-soft);
+  max-width: 64ch;
+}
+
+.formula {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.formula .locked {
+  color: var(--lens);
+}
+
+.panel-lede {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chalk-soft);
+}
+
+/* ------------------------------------------------------------ workbook */
+
+.charf .working .eq {
+  white-space: normal;
+}
+
+.action .hint {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.action input[type='text'] {
+  width: 7rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.char-grid {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.char-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.char-row .num {
+  min-width: 7.5rem;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.char-row input {
+  width: 4.5rem !important;
+}
+
+.char-row.wrong input {
+  border-color: var(--pencil);
+  box-shadow: 0 0 0 1px var(--pencil);
+}
+
+.action .chips .btn {
+  font-size: 0.85rem;
+  padding: 0.3em 0.8em;
+}
+
+.action .points .btn {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.action .ok {
+  color: #2f6b1f;
+  font-weight: 600;
+}
+
+.action .warn {
+  color: var(--pencil);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------ the ruler */
+
+.key.diamond {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: transparent;
+  border: 2px solid var(--c);
+  transform: rotate(45deg);
+}
+
+.ruler svg {
+  display: block;
+}
+
+.ruler .band {
+  fill: var(--night);
+}
+
+.ruler .band.odd {
+  fill: var(--night-raised);
+}
+
+.ruler .band-c {
+  fill: var(--chalk);
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+.ruler .band-c .ov {
+  text-decoration: overline;
+}
+
+.ruler .band-title {
+  fill: var(--chalk-soft);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ruler .decade {
+  stroke: var(--night-rule);
+  stroke-width: 1.5;
+}
+
+.ruler .minor {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.ruler .tick {
+  fill: var(--chalk-soft);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ruler .own {
+  fill: var(--night);
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.ruler .own-label,
+.ruler .rod-label,
+.ruler .answer-label {
+  fill: var(--chalk);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--night);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.ruler .rod {
+  stroke: var(--lens);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ruler .joint {
+  stroke: var(--lens);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.7;
+}
+
+.ruler .estimate {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 2;
+}
+
+.ruler .answer {
+  fill: var(--rim);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.ruler .answer-label {
+  font-weight: 700;
+}

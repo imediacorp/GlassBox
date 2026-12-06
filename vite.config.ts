@@ -13,6 +13,7 @@ export default defineConfig({
         microscope: resolve(import.meta.dirname, 'applets/microscope/index.html'),
         chalk: resolve(import.meta.dirname, 'applets/chalk/index.html'),
         sun: resolve(import.meta.dirname, 'applets/sun/index.html'),
+        characteristic: resolve(import.meta.dirname, 'applets/characteristic/index.html'),
       },
     },
   },
