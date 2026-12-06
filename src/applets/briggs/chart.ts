@@ -3,7 +3,10 @@
  * series, so the heading names it and there's no legend. The dashed line is
  * where five-figure tables stop being safe. Hover for the error broken down.
  */
+import { sci, sup } from '../../ui/format';
 import type { ErrorParts, Halving } from './model';
+
+export { sci };
 
 const M = { top: 22, right: 16, bottom: 34, left: 54 };
 const H = 250;
@@ -18,20 +21,6 @@ export interface ErrorChartInput {
   current: number;
   /** Show the halvings not taken yet, faintly. */
   ahead: boolean;
-}
-
-const sup = (n: number) =>
-  (n < 0 ? '⁻' : '') +
-  String(Math.abs(n))
-    .split('')
-    .map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])
-    .join('');
-
-/** 6.1×10⁻⁶, with a proper minus sign. */
-export function sci(v: number): string {
-  if (Math.abs(v) < 1e-15) return '0';
-  const [m, ex] = v.toExponential(1).split('e');
-  return `${m!.replace('-', '−')}×10${sup(Number(ex))}`;
 }
 
 export class ErrorChart {

@@ -36,3 +36,23 @@ export function num(x: number, places: number): string {
   const s = x.toFixed(places);
   return s.startsWith('-') ? `−${s.slice(1)}` : s;
 }
+
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+/** An integer as a superscript: −6 -> "⁻⁶". */
+export const sup = (n: number) =>
+  (n < 0 ? '⁻' : '') +
+  String(Math.abs(n))
+    .split('')
+    .map((d) => SUPERSCRIPT[Number(d)])
+    .join('');
+
+/** 6.1×10⁻⁶, with a proper minus sign. Plain numbers stay plain. */
+export function sci(v: number, digits = 1): string {
+  if (Math.abs(v) < 1e-300) return '0';
+  const [m, ex] = v.toExponential(digits).split('e');
+  const e = Number(ex);
+  const mant = m!.replace('-', '−');
+  if (e === 0) return mant;
+  return `${mant}×10${sup(e)}`;
+}

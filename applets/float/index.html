@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Today's Castle Table · GlassBox</title>
+    <meta
+      name="description"
+      content="Your computer keeps a printed table too. See how it stores 0.1, what happens when a spreadsheet adds it up a million times, and why the best step for a slope is never the smallest."
+    />
+    <link rel="stylesheet" href="../../src/styles/base.css" />
+    <script type="module" src="../../src/applets/float/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-bar">
+      <a class="brand" href="../../"><b>Glass</b>Box</a>
+      <span>The table inside your computer</span>
+    </header>
+
+    <main class="float">
+      <section class="intro">
+        <h1>Today's Castle Table</h1>
+        <p class="lede">
+          Castle's book keeps five decimal figures. Your computer keeps 53 binary ones, about sixteen decimal figures.
+          That's more, but it's the same kind of thing: a table of entries, with every number rounded to the nearest one.
+          The habits from the book still apply. Know how many figures you were given, how many each step costs, and
+          estimate first.
+        </p>
+      </section>
+
+      <section class="night machine" aria-labelledby="machine-title">
+        <h2 id="machine-title">The machine's page</h2>
+        <div class="machine-controls">
+          <div class="choice" role="radiogroup" aria-label="Machine" id="machine"></div>
+          <label class="field x-field"
+            ><span>Number <output id="x-note"></output></span
+            ><input id="x" type="text" inputmode="decimal" value="0.1" autocomplete="off" aria-describedby="x-note"
+          /></label>
+        </div>
+        <p class="panel-lede" id="machine-lede"></p>
+        <div id="page-view" class="page-view">
+          <svg id="number-line" class="number-line" role="img" aria-label="The machine's entries either side of your number"></svg>
+          <dl class="readout" id="readout"></dl>
+        </div>
+      </section>
+
+      <section class="paper workbook" aria-live="polite">
+        <h2 class="working-title">Working</h2>
+        <ol id="working" class="working"></ol>
+        <div id="action" class="action"></div>
+        <div
+          id="table-host"
+          class="table-host"
+          data-closed-msg="The book opens at the slope, once you've guessed the best step."
+        ></div>
+      </section>
+
+      <section class="night drift-panel" aria-labelledby="drift-title">
+        <h2 id="drift-title">Add it up a million times</h2>
+        <p class="panel-lede" id="drift-lede"></p>
+        <div id="drift-body" hidden>
+          <ul class="legend" id="drift-legend" hidden>
+            <li><span class="key" style="--c: var(--chalk-soft)"></span>added plainly</li>
+            <li><span class="key" style="--c: var(--lens)"></span>carrying the lost change</li>
+          </ul>
+          <div id="drift-chart"></div>
+          <label class="carry"><input type="checkbox" id="carry" /> Carry the lost change (compensated summation)</label>
+          <details class="chart-table" id="drift-table"></details>
+        </div>
+      </section>
+
+      <section class="night slope-panel" aria-labelledby="slope-title">
+        <h2 id="slope-title">The slope, and the step that's too small</h2>
+        <p class="panel-lede" id="slope-lede"></p>
+        <div id="slope-body" hidden>
+          <label class="field h-field"
+            ><span>Step h <output id="h-out"></output></span
+            ><input id="h" type="range" min="0" max="64" step="1"
+          /></label>
+          <div id="slope-chart"></div>
+          <details class="chart-table" id="slope-table"></details>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

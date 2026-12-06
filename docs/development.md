@@ -20,7 +20,7 @@ DOM and SVG.
 ## Layout
 
 ```
-index.html                  hub page linking all six applets
+index.html                  hub page linking every applet
 applets/<name>/index.html   one page per applet
 src/engine/                 the table engine (see engine.md)
 src/ui/                     TableView, and feet-and-inches / number formatting

@@ -26,6 +26,7 @@ checks the answer against the world.
 | [Sun & Shadow](https://imediacorp.github.io/GlassBox/applets/sun/) | Find true north from a stake's shadow, then turn the court out of the glare | [docs](docs/sun.md) |
 | [Characteristic First](https://imediacorp.github.io/GlassBox/applets/characteristic/) | Settle the power of ten before opening the log table | [docs](docs/characteristic.md) |
 | [Build Your Own Castle Table](https://imediacorp.github.io/GlassBox/applets/briggs/) | Make a logarithm from square roots, as Henry Briggs did | [docs](docs/briggs.md) |
+| [Today's Castle Table](https://imediacorp.github.io/GlassBox/applets/float/) | A computer's numbers are a printed table too: storing, adding up, and the step that's too small | [docs](docs/float.md) |
 
 Every applet keeps its setup in the URL, so a video can link straight to it, for
 example `applets/sun/?lat=51&day=172`. The full list of settings is in

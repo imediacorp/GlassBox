@@ -15,6 +15,7 @@ export default defineConfig({
         sun: resolve(import.meta.dirname, 'applets/sun/index.html'),
         characteristic: resolve(import.meta.dirname, 'applets/characteristic/index.html'),
         briggs: resolve(import.meta.dirname, 'applets/briggs/index.html'),
+        float: resolve(import.meta.dirname, 'applets/float/index.html'),
       },
     },
   },

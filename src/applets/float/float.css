@@ -1,0 +1,365 @@
+.float {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'machine work'
+    'drift work'
+    'slope work';
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.float > * {
+  min-width: 0;
+}
+
+.intro {
+  grid-area: intro;
+}
+.machine {
+  grid-area: machine;
+}
+.workbook {
+  grid-area: work;
+}
+.drift-panel {
+  grid-area: drift;
+}
+.slope-panel {
+  grid-area: slope;
+}
+
+@media (max-width: 1180px) {
+  .float {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'machine' 'work' 'drift' 'slope';
+  }
+}
+
+@media (min-width: 1181px) {
+  .workbook {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+
+.intro .lede {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--chalk-soft);
+}
+
+.machine,
+.drift-panel,
+.slope-panel {
+  padding: 1rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.machine h2,
+.drift-panel h2,
+.slope-panel h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.panel-lede {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chalk-soft);
+}
+
+#drift-body,
+#slope-body {
+  display: grid;
+  gap: 0.6rem;
+}
+
+#drift-body[hidden],
+#slope-body[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------------------ the machine */
+
+.machine-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  gap: 0.8rem 1.25rem;
+  align-items: end;
+}
+
+@media (max-width: 640px) {
+  .machine-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 14px;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  justify-self: start;
+}
+
+.choice button {
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--chalk-soft);
+  display: grid;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.choice button span {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.choice button[aria-checked='true'] {
+  background: var(--chalk);
+  color: var(--night);
+}
+
+.x-field input {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  background: var(--night-raised);
+  border: 1px solid var(--night-rule);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.x-field input[aria-invalid='true'] {
+  border-color: var(--rim);
+}
+
+.x-field output {
+  color: var(--rim);
+}
+
+.page-view {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.page-view.closed > * {
+  filter: blur(5px);
+  opacity: 0.35;
+}
+
+.page-view.closed::after {
+  content: 'Estimate first, in the workbook. Then the machine shows what it kept.';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--chalk);
+}
+
+.number-line {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.number-line .axis-line {
+  stroke: var(--night-rule);
+  stroke-width: 2;
+}
+
+.number-line line.entry {
+  stroke: var(--chalk-soft);
+  stroke-width: 2;
+}
+
+.number-line line.stored {
+  stroke: var(--lens);
+  stroke-width: 3;
+}
+
+.number-line .tick-label {
+  font-size: 11px;
+  fill: var(--chalk-soft);
+}
+
+.number-line .tick-label.stored {
+  fill: var(--lens);
+  font-weight: 600;
+}
+
+.number-line .typed path {
+  fill: var(--rim);
+}
+
+.number-line .typed text {
+  fill: var(--rim);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.number-line .gap-label {
+  font-size: 10px;
+  fill: var(--chalk-soft);
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.35rem 0.8rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.readout dt {
+  color: var(--chalk-soft);
+}
+
+.readout dd {
+  margin: 0;
+}
+
+.readout .exact {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout .right {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+.readout .wrong {
+  color: var(--rim);
+}
+
+@media (max-width: 480px) {
+  .readout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+  .readout dd {
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* ------------------------------------------------------------ workbook */
+
+.float .working .eq {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.action .hint {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.action input[type='number'] {
+  width: 9rem;
+}
+
+.action select {
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: var(--ink);
+  font: inherit;
+}
+
+.budget.summary td,
+.budget.summary th {
+  font-size: 0.82rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
+}
+
+.budget.summary tr.here th,
+.budget.summary tr.here td {
+  background: var(--marker);
+}
+
+/* ------------------------------------------------------------ charts */
+
+.carry {
+  font-size: 0.88rem;
+  color: var(--chalk-soft);
+}
+
+.chart .drift {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 2;
+}
+
+.chart .drift.faint {
+  stroke: var(--chalk-soft);
+  opacity: 0.7;
+}
+
+.chart .zero {
+  stroke: var(--chalk-soft);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.chart .pt {
+  fill: var(--lens);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.chart .pt.tried {
+  opacity: 0.6;
+}
+
+.chart .slope-curve {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.h-field output {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
