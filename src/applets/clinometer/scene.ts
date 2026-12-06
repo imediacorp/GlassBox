@@ -27,22 +27,35 @@ export interface SceneState {
 const RIM_BACK = -1.5;
 const BOARD = { x0: -1.65, x1: -1.5, below: 1, above: 2.5 };
 const POLE_X = -3.2;
+/** The full scene keeps a strip this many pixels tall below the ground for the tape and its labels. */
+const GROUND_PX = 56;
 
 export class Scene {
-  readonly k: number;
+  /** Pixels per foot. */
+  k = 1;
+  private width: number;
+
   constructor(
     readonly svg: SVGSVGElement,
     private view: View,
     width: number,
     private readonly kind: 'full' | 'eyepiece',
   ) {
-    this.k = width / (view.xMax - view.xMin);
-    const height = (view.yMax - view.yMin) * this.k;
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    this.width = width;
+    this.setView(view, width);
   }
 
-  setView(view: View) {
+  /**
+   * Show `view` across `width` drawing units. Pass the element's rendered width
+   * so labels and strokes come out at their true pixel sizes on any screen.
+   */
+  setView(view: View, width = this.width) {
     this.view = view;
+    this.width = width;
+    this.k = width / (view.xMax - view.xMin);
+    // Text has a fixed pixel size, so the full scene's ground strip is measured in pixels, not feet.
+    const height = this.kind === 'full' ? view.yMax * this.k + GROUND_PX : (view.yMax - view.yMin) * this.k;
+    this.svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   }
 
   private px = (x: number) => (x - this.view.xMin) * this.k;
@@ -69,18 +82,24 @@ export class Scene {
       );
 
     // Ground.
-    if (v.yMin < 0) rect(v.xMin, v.yMin, v.xMax, 0, 'fill="#22252b"');
+    const g = py(0);
+    if (full) parts.push(`<rect x="0" y="${g}" width="${this.width}" height="${GROUND_PX}" fill="#22252b"/>`);
+    else if (v.yMin < 0) rect(v.xMin, v.yMin, v.xMax, 0, 'fill="#22252b"');
     line(v.xMin, 0, v.xMax, 0, 'stroke="var(--chalk-soft)" stroke-width="1.5"');
 
     // Chalk marks along the ground every foot, numbered every five: a tape laid flat.
     if (full) {
+      // Number every 5 ft, or every 10 ft when 5 ft is less than ~28 px wide.
+      const every = 5 * this.k >= 28 ? 5 : 10;
       for (let x = 0; x <= Math.floor(v.xMax); x++) {
-        const big = x % 5 === 0;
-        line(x, 0, x, big ? -0.45 : -0.2, `stroke="var(--chalk-soft)" stroke-width="1" opacity="${big ? 0.9 : 0.45}"`);
-        if (big && x > 0) {
-          parts.push(
-            `<text x="${px(x)}" y="${py(-0.45) + 13}" text-anchor="middle" class="scene-tick">${x}</text>`,
-          );
+        const big = x % every === 0;
+        const X = px(x);
+        parts.push(
+          `<line x1="${X}" y1="${g}" x2="${X}" y2="${g + (big ? 8 : 4)}" stroke="var(--chalk-soft)" stroke-width="1" opacity="${big ? 0.9 : 0.45}"/>`,
+        );
+        // Skip a number that would be cut off by the right edge.
+        if (big && x > 0 && X < this.width - 10) {
+          parts.push(`<text x="${X}" y="${g + 21}" text-anchor="middle" class="scene-tick">${x}</text>`);
         }
       }
     }
@@ -134,13 +153,14 @@ export class Scene {
 
     if (full) {
       this.drawObserver(parts, line, B, e, s.sight);
-      // Baseline dimension.
-      const yd = -1.75;
-      line(0, yd, B, yd, 'stroke="var(--chalk-soft)" stroke-width="1"');
-      line(0, yd - 0.15, 0, yd + 0.15, 'stroke="var(--chalk-soft)" stroke-width="1"');
-      line(B, yd - 0.15, B, yd + 0.15, 'stroke="var(--chalk-soft)" stroke-width="1"');
+      // Baseline dimension, in the strip under the ground.
+      const yd = g + 32;
+      const x0 = px(0);
+      const x1 = px(B);
       parts.push(
-        `<text x="${px(B / 2)}" y="${py(yd) + 15}" text-anchor="middle" class="scene-label">baseline ${trimFeet(B)} ft</text>`,
+        `<g stroke="var(--chalk-soft)" stroke-width="1"><line x1="${x0}" y1="${yd}" x2="${x1}" y2="${yd}"/>` +
+          `<line x1="${x0}" y1="${yd - 4}" x2="${x0}" y2="${yd + 4}"/><line x1="${x1}" y1="${yd - 4}" x2="${x1}" y2="${yd + 4}"/></g>`,
+        `<text x="${(x0 + x1) / 2}" y="${yd + 16}" text-anchor="middle" class="scene-label">baseline ${trimFeet(B)} ft</text>`,
       );
       // Handle for dragging the observer along the ground.
       parts.push(

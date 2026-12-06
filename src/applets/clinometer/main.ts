@@ -114,7 +114,22 @@ const sceneRim = () => (state.mode === 'set' ? state.rim : state.hiddenRim);
 
 // ------------------------------------------------------------------ views
 
-const scene = new Scene($<SVGSVGElement>('#scene'), { xMin: -4, xMax: 42, yMin: -2.7, yMax: 15 }, 920, 'full');
+const WIDE_VIEW = { xMin: -4, xMax: MAX_BASELINE + 2, yMin: -2.7, yMax: 15 };
+const narrowScreen = matchMedia('(max-width: 640px)');
+const scene = new Scene($<SVGSVGElement>('#scene'), WIDE_VIEW, 920, 'full');
+/** While the observer is being dragged the view holds still, so the ground doesn't slide under the finger. */
+let heldView: typeof WIDE_VIEW | null = null;
+
+/**
+ * On a phone the full 40 ft baseline makes everything tiny, so show only the ground
+ * in use: out past the observer to the next 5 ft mark, and never less than 15 ft.
+ */
+function sceneView() {
+  if (heldView) return heldView;
+  if (!narrowScreen.matches) return WIDE_VIEW;
+  const xMax = Math.min(WIDE_VIEW.xMax, Math.max(15, Math.ceil((state.baseline + 2) / 5) * 5));
+  return { ...WIDE_VIEW, xMax };
+}
 const EYE_SPAN = 2.4;
 const EYE_PX = 168;
 const eyepiece = new Scene(
@@ -149,6 +164,7 @@ ui.instrument.innerHTML = INSTRUMENTS.map((i) => `<option value="${i.id}">${i.na
 function renderScene() {
   const sight = sightAngle();
   const rim = sceneRim();
+  scene.setView(sceneView(), scene.svg.getBoundingClientRect().width || 920);
   scene.render({ baseline: state.baseline, eye: state.eye, rim, sight, tape: state.tape });
 
   // The eyepiece looks along the sight line, at the plumb line.
@@ -689,7 +705,10 @@ function aimAt(x: number, y: number) {
 let sceneDrag: 'observer' | 'aim' | 'rim' | null = null;
 scene.svg.addEventListener('pointerdown', (ev) => {
   const handle = (ev.target as Element).closest('[data-handle="observer"]');
-  if (handle) sceneDrag = 'observer';
+  if (handle) {
+    sceneDrag = 'observer';
+    heldView = sceneView();
+  }
   else if (canAim()) sceneDrag = 'aim';
   else if (canAlign()) sceneDrag = 'rim';
   else return;
@@ -699,7 +718,15 @@ scene.svg.addEventListener('pointerdown', (ev) => {
 scene.svg.addEventListener('pointermove', (ev) => {
   if (sceneDrag) sceneMove(ev);
 });
-const endSceneDrag = () => (sceneDrag = null);
+const endSceneDrag = () => {
+  const wasObserver = sceneDrag === 'observer';
+  sceneDrag = null;
+  if (wasObserver) {
+    // Refit now that the observer has stopped (the view may need to grow or shrink).
+    heldView = null;
+    renderScene();
+  }
+};
 scene.svg.addEventListener('pointerup', endSceneDrag);
 scene.svg.addEventListener('pointercancel', endSceneDrag);
 
@@ -747,5 +774,16 @@ eyepiece.svg.addEventListener('keydown', (ev) => {
   } else return;
   ev.preventDefault();
 });
+
+// Redraw at the new pixel width when the layout changes (rotation, window resize).
+let lastWidth = 0;
+new ResizeObserver(() => {
+  const w = Math.round(scene.svg.getBoundingClientRect().width);
+  if (w !== lastWidth) {
+    lastWidth = w;
+    renderScene();
+  }
+}).observe(scene.svg.parentElement!);
+narrowScreen.addEventListener('change', () => renderScene());
 
 renderAll();
