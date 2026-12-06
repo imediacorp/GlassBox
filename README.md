@@ -3,6 +3,9 @@
 Companion applets for a video series on the habits of mind behind Frank Castle's
 *Five-Figure Logarithmic and Other Tables*: old tools, modern lenses.
 
+**Live site:** https://imediacorp.github.io/GlassBox/ (deployed from `main` by
+[the Pages workflow](.github/workflows/pages.yml) on every push).
+
 ```bash
 npm install
 npm run dev      # http://localhost:5173
