@@ -20,6 +20,8 @@ Seven applets, one habit each. Every applet follows the same rhythm:
 
 Also:
 
+- [Teacher guides](teachers/README.md): a lesson outline, discussion questions,
+  misconceptions, a no-hints check and an answer key for every applet.
 - [The table engine](engine.md): how the five-figure tables are built and how
   look-ups are traced.
 - [Development guide](development.md): running, testing, adding an applet,

@@ -1,6 +1,7 @@
 # Today's Castle Table
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/float/
+**Live:** https://imediacorp.github.io/GlassBox/applets/float/\
+**Teaching it:** [teacher guide](teachers/float.md)\
 **Habit:** a computer's numbers are a printed table too. Castle's book keeps five
 decimal figures; double precision keeps 53 binary figures, about sixteen decimal
 ones. Every number is rounded to the nearest entry, and every result is rounded

@@ -1,6 +1,7 @@
 # Chalk, String & Stake
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/chalk/
+**Live:** https://imediacorp.github.io/GlassBox/applets/chalk/\
+**Teaching it:** [teacher guide](teachers/chalk.md)\
 **Habit:** a 3-4-5 triangle makes a right angle; two tapes crossing make a point.
 A crew with tapes, stakes and string can lay out a court as square as a laser, if
 it checks its work.

@@ -1,6 +1,7 @@
 # Build Your Own Castle Table
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/briggs/
+**Live:** https://imediacorp.github.io/GlassBox/applets/briggs/\
+**Teaching it:** [teacher guide](teachers/briggs.md)\
 **Habit:** somebody worked out every number in the book. In the 1610s Henry Briggs
 did it with square roots. Find out why he kept about thirty figures in every root.
 

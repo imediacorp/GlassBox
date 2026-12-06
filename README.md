@@ -34,6 +34,8 @@ example `applets/sun/?lat=51&day=172`. The full list of settings is in
 
 ## Documentation
 
+- [Teacher guides](docs/teachers/README.md): lesson outlines, discussion
+  questions, misconceptions, no-hints checks and answer keys
 - [docs/](docs/README.md): one page per applet (steps, controls, URL parameters,
   tunable constants, model limits, files)
 - [The table engine](docs/engine.md)

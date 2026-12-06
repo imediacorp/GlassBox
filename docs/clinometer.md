@@ -1,6 +1,7 @@
 # The Virtual Clinometer
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/clinometer/
+**Live:** https://imediacorp.github.io/GlassBox/applets/clinometer/\
+**Teaching it:** [teacher guide](teachers/clinometer.md)\
 **Habit:** height = baseline × tan(angle). Turn a slope into an angle with an
 inverse look-up, and an angle back into a height with a forward one.
 

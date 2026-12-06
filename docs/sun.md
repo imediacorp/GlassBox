@@ -1,6 +1,7 @@
 # Sun & Shadow
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/sun/
+**Live:** https://imediacorp.github.io/GlassBox/applets/sun/\
+**Teaching it:** [teacher guide](teachers/sun.md)\
 **Habit:** the shadow of a stake is shortest when the sun is due south (or north).
 Mark the tip of the shadow at two equal lengths, morning and afternoon, and the
 line half-way between them points true north. Then turn the court so the sun

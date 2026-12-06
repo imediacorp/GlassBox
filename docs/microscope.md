@@ -1,6 +1,7 @@
 # The Mean Difference Microscope
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/microscope/
+**Live:** https://imediacorp.github.io/GlassBox/applets/microscope/\
+**Teaching it:** [teacher guide](teachers/microscope.md)\
 **Habit:** the book prints only every so often and asks you to draw a straight
 line between entries. Zoom in until the curve really is straight, and see where
 that stops being true.

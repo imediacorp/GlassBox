@@ -1,6 +1,7 @@
 # Characteristic First
 
-**Live:** https://imediacorp.github.io/GlassBox/applets/characteristic/
+**Live:** https://imediacorp.github.io/GlassBox/applets/characteristic/\
+**Teaching it:** [teacher guide](teachers/characteristic.md)\
 **Habit:** the log table only gives you the figures. Before you open it, work out
 the characteristic (the power of ten) of every number, so the answer's size is
 settled before its digits are.
